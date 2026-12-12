@@ -1,11 +1,6 @@
 ## Projects by field
 
-<table align="center"><tr>
-<td><a href="https://github.com/linhxm#projects">Featured</a></td>
-<th>By field</th>
-<td><a href="https://github.com/linhxm/linhxm/blob/main/tabs/by-tool.md">By tool</a></td>
-<td><a href="https://github.com/linhxm/linhxm/blob/main/tabs/awards.md">Awards and publications</a></td>
-</tr></table>
+<p align="center"><a href="https://github.com/linhxm#projects"><img src="../assets/tab-featured.svg" alt="Featured" height="54"></a><a href="https://github.com/linhxm/linhxm/blob/main/tabs/by-field.md"><img src="../assets/tab-by-field-active.svg" alt="By field" height="54"></a><a href="https://github.com/linhxm/linhxm/blob/main/tabs/awards.md"><img src="../assets/tab-awards.svg" alt="Awards" height="54"></a></p>
 
 | Field | Projects |
 |---|---|
