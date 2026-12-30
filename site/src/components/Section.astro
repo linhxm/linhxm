@@ -1,0 +1,8 @@
+---
+import Entry from './Entry.astro';
+const { title, items } = Astro.props;
+---
+<section>
+  <header class="head" data-reveal><h2>{title}</h2><i></i></header>
+  {items.map((p: any) => <Entry {...p} />)}
+</section>

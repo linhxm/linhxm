@@ -1,0 +1,137 @@
+---
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { base } from '../data/site';
+const { title, description = 'AI engineer: machine learning, deep learning, computer vision, AI agents, AI-native apps and cloud AI.' } = Astro.props;
+const full = title ? `${title} | Nguyễn Văn Linh` : 'Nguyễn Văn Linh | AI Engineer';
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(`${base}og.png`, Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>
+    // Apply the saved theme before first paint.
+    (() => {
+      const root = document.documentElement, q = new URLSearchParams(location.search);
+      const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+      const theme = q.get('theme') ?? read('linhxm-theme');
+      root.dataset.theme = theme === 'light' ? 'light' : 'dark';
+      const mode = q.get('mode') ?? read('linhxm-mode');
+      root.dataset.mode = mode === 'learning' ? 'learning' : 'overview';
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="controls">
+    <div class="modes" role="group" aria-label="View">
+      <button type="button" data-mode-set="overview">Overview</button>
+      <button type="button" data-mode-set="learning">Learning</button>
+    </div>
+    <button type="button" id="theme" role="switch" aria-label="Dark mode">
+      <span class="sun"></span><span class="moon"></span>
+    </button>
+  </div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <main id="main"><slot /></main>
+  <script>
+    import gsap from 'gsap';
+    import Lenis from 'lenis';
+    import '../scripts/stars';
+
+    const root = document.documentElement;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const all = (query: string) => [...document.querySelectorAll<HTMLElement>(query)];
+    const modes = all('[data-mode-set]');
+    const sync = () => modes.forEach((m) => m.setAttribute('aria-pressed', String(root.dataset.mode === m.dataset.modeSet)));
+    let lenis: Lenis | undefined;
+
+    // The extra text opens or folds in place (CSS) while the project being read stays where it is.
+    let holding = 0;
+    const inView = (el: HTMLElement) => { const box = el.getBoundingClientRect(); return box.bottom > 140 && box.top < innerHeight * 0.7; };
+    const setMode = (mode: string, anchor?: HTMLElement) => {
+      if (mode === root.dataset.mode) return;
+      const reading = anchor ?? (scrollY > 200 ? all('.work .entry').find(inView) ?? all('.entry').find(inView) : undefined);
+      const top = reading?.getBoundingClientRect().top ?? 0;
+      root.dataset.mode = mode; sync();
+      try { localStorage.setItem('linhxm-mode', mode); } catch {}
+      const url = new URL(location.href); url.searchParams.set('mode', mode); url.hash = ''; history.replaceState(null, '', url);
+      if (!reading) return;
+      const start = performance.now(), turn = ++holding;
+      const hold = () => {
+        const drift = reading.getBoundingClientRect().top - top;
+        if (Math.abs(drift) > 0.5) {
+          if (lenis) { lenis.resize(); lenis.scrollTo(scrollY + drift, { immediate: true, force: true }); } else scrollBy(0, drift);
+        }
+        if (turn === holding && performance.now() - start < (calm ? 50 : 1300)) requestAnimationFrame(hold);
+      };
+      hold();
+      // Scrolling by hand takes over at once.
+      ['wheel', 'touchstart', 'keydown'].forEach((type) => addEventListener(type, () => { if (turn === holding) holding++; }, { once: true, passive: true }));
+    };
+    modes.forEach((m) => (m.onclick = () => setMode(m.dataset.modeSet!)));
+    all('[data-open]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); setMode('learning', a.closest<HTMLElement>('.entry')!);
+    }));
+    sync();
+
+    // Each piece of the analysis slides in a moment after the one before it.
+    all('.body').forEach((body) => [...body.children].forEach((el, i) => (el as HTMLElement).style.setProperty('--i', String(Math.min(i, 12)))));
+
+    // A side column taller than the window scrolls to its end first, then stays.
+    const side = document.querySelector<HTMLElement>('.side');
+    if (side) {
+      const place = () => side.style.setProperty('--side-top', `${Math.min(0, innerHeight - side.offsetHeight)}px`);
+      new ResizeObserver(place).observe(side); addEventListener('resize', place);
+    }
+
+    // The strip behind the switch appears once text can run under it.
+    const below = document.querySelector('.below');
+    const veil = () => root.classList.toggle('scrolled', !!below && below.getBoundingClientRect().top < 30);
+    addEventListener('scroll', veil, { passive: true }); veil();
+
+    // A soft light follows the pointer across a project.
+    all('.entry').forEach((el) => el.addEventListener('pointermove', (e) => {
+      const box = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - box.left}px`);
+      el.style.setProperty('--my', `${e.clientY - box.top}px`);
+    }));
+
+    if (!calm) {
+      lenis = new Lenis({ anchors: { duration: 1.4 }, lerp: 0.08 });
+      gsap.ticker.add((t) => lenis!.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+      // Both sides rush in, overshoot a little, then brake and settle back.
+      const slide = Math.min(innerWidth * 0.35, 360);
+      gsap.set('[data-left]', { x: -slide, opacity: 0 });
+      gsap.to('[data-left]', { x: 0, duration: 1.25, ease: 'back.out(1.6)', stagger: 0.07, clearProps: 'transform' });
+      gsap.to('[data-left]', { opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.07 });
+      gsap.fromTo('[data-right]', { x: slide }, { x: 0, duration: 1.25, delay: 0.1, ease: 'back.out(1.6)' });
+      gsap.fromTo('[data-right]', { opacity: 0 }, { opacity: 1, duration: 0.6, delay: 0.1, ease: 'power2.out' });
+      // Blocks spring into place each time they come into view, from below or from above.
+      const blocks = all('[data-reveal]');
+      gsap.set(blocks, { y: 70, opacity: 0 });
+      const seen = new IntersectionObserver((changes) => {
+        let order = 0;
+        changes.forEach(({ target, isIntersecting, boundingClientRect }) => {
+          target.classList.toggle('in', isIntersecting);
+          if (isIntersecting) {
+            const delay = 0.08 * order++;
+            gsap.to(target, { y: 0, duration: 1, delay, ease: 'back.out(1.8)', overwrite: true });
+            gsap.to(target, { opacity: 1, duration: 0.5, delay });
+          } else gsap.set(target, { opacity: 0, y: boundingClientRect.top < 0 ? -70 : 70, overwrite: true });
+        });
+      });
+      blocks.forEach((el) => seen.observe(el));
+    }
+  </script>
+</body>
+</html>

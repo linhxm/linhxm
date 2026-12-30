@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Section from '../components/Section.astro';
+import portrait from '../assets/portrait.jpg';
+import { email, linkedin, github, getProjects } from '../data/site';
+const projects = await Promise.all((await getProjects())
+  .map(async (p) => ({ ...p.data, id: p.id, Body: p.body?.trim() ? (await render(p)).Content : null })));
+const of = (kind: string) => projects.filter((p) => p.kind === kind);
+const focus = ['Machine Learning', 'Deep Learning', 'Computer Vision', 'AI Agents', 'AI-Native', 'Cloud AI'];
+const skills = [
+  ['Machine and deep learning', 'PyTorch, TensorFlow, scikit-learn, XGBoost, Hugging Face'],
+  ['Computer vision and speech', 'OpenCV, YOLO, MediaPipe, OCR, SigLIP, Whisper'],
+  ['AI agents and AI-native', 'LLM agents, RAG, Text-to-SQL, Qwen3, vLLM, Pinecone, FAISS'],
+  ['Cloud AI and MLOps', 'Amazon Bedrock, SageMaker, Lambda, Step Functions, Docker, GitHub Actions'],
+  ['Programming', 'Python, C, SQL, TypeScript, JavaScript'],
+  ['Web and data', 'React, FastAPI, Flask, Node.js, MySQL, MongoDB'],
+];
+---
+<Base>
+  <section class="hero wrap">
+    <div>
+      <p class="label" data-left>From Rice Fields to Neural Networks</p>
+      <h1 data-left>Nguyễn Văn Linh</h1>
+      <p class="role" data-left>AI Engineer</p>
+      <p class="lead" data-left>I take AI from the first experiment to a service running in the cloud. Lately: catching Vietnamese deepfakes, and helping self-driving cars remember what they can no longer see.</p>
+      <ul class="chips" data-left>{focus.map((f) => <li>{f}</li>)}</ul>
+      <dl class="info" data-left>
+        <div><dt><Icon name="briefcase" /> Experience</dt><dd>AWS First Cloud Journey intern, 2025</dd></div>
+        <div><dt><Icon name="school" /> Education</dt><dd>B.Sc. AI, FPT University</dd></div>
+        <div class="wide"><dt><Icon name="language" /> Speaks</dt><dd>Vietnamese, English, Japanese, Chinese</dd></div>
+        <div class="wide"><dt><Icon name="mail" /> Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
+        <div><dt><Icon name="map-pin" /> Based in</dt><dd>Vietnam</dd></div>
+        <div><dt><Icon name="brand-discord" /> Discord</dt><dd>linhxm2697</dd></div>
+      </dl>
+      <p class="actions" data-left>
+        <a class="btn primary" href={github}><Icon name="brand-github" /> GitHub</a>
+        <a class="btn" href={linkedin}><Icon name="brand-linkedin" /> LinkedIn</a>
+      </p>
+    </div>
+    <figure class="portrait" data-right>
+      <div class="frame">
+        <Image src={portrait} alt="Portrait of Nguyễn Văn Linh" widths={[480, 720, 960]} sizes="(max-width: 760px) 176px, 300px" loading="eager" fetchpriority="high" />
+      </div>
+    </figure>
+  </section>
+
+  <div class="veil"></div>
+  <div class="below"><div class="page wrap">
+    <div class="side">
+      <div>
+        <Section title="Publication" items={of('publication')} />
+        <Section title="Research" items={of('research')} />
+      </div>
+      <section class="know">
+        <header class="head" data-reveal><h2>Skills</h2><i></i></header>
+        <dl class="skills" data-reveal>{skills.map(([group, items]) => <><dt>{group}</dt><dd>{items}</dd></>)}</dl>
+      </section>
+    </div>
+    <div class="work">
+      <Section title="Projects" items={of('project')} />
+      <div class="more"><div><Section title="Side projects" items={of('side')} /></div></div>
+    </div>
+  </div></div>
+</Base>

@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getNotes } from '../../data/site';
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+const minutes = Math.max(1, Math.round((note.body ?? '').split(/\s+/).length / 200));
+---
+<Base title={note.data.title} description={note.data.summary}>
+  <article class="prose wrap">
+    <h1>{note.data.title}</h1>
+    <p class="meta">{note.data.date.toISOString().slice(0, 10)} · {minutes} min read · {note.data.tags.join(', ')}</p>
+    <Content />
+  </article>
+</Base>

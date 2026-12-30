@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+const { id, title, award, kind, when, summary, tools, url, Body } = Astro.props;
+// "**0.973 AUC**" becomes bold, so the number a recruiter scans for stands out.
+const parts = summary.split('**');
+const linkName = url.includes('doi.org') ? 'Paper' : url.includes('github.com') ? 'Code' : 'Website';
+---
+<article class="entry" id={id} data-reveal>
+  <header class="title">
+    <h3>{Body ? <a href={`?mode=learning#${id}`} data-open>{title}</a> : title}</h3>
+    {award && <span class="award">{kind !== 'publication' && <Icon name="trophy" />} {award}</span>}
+    <span class="when">{when}</span>
+  </header>
+  <p>{parts.map((t: string, i: number) => (i % 2 ? <strong>{t}</strong> : t))}</p>
+  {Body && <div class="more"><div><div class="body"><Body /></div></div></div>}
+  <div class="tools">
+    <ul class="chips">{tools.map((t: string) => <li>{t}</li>)}</ul>
+    <a href={url}>{linkName} <Icon name="arrow-up-right" /></a>
+  </div>
+</article>
