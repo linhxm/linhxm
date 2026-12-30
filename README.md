@@ -3,7 +3,7 @@
 
 <table align="right"><tr><td align="center">
   <img width="150" src="https://user-images.githubusercontent.com/74038190/216655813-c9147cb2-cfee-4955-b591-52cac08f1f60.gif" alt=""><br>
-  <a href="https://linhxm.github.io/linhxm/"><img width="150" src="assets/portfolio.svg" alt="Portfolio"></a>
+  <a href="https://linhxm.github.io/linhxm/"><img width="150" src="assets/portfolio.svg" alt="More info: Portfolio"></a>
 </td></tr></table>
 
 ```yaml
