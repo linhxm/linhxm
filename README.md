@@ -1,14 +1,17 @@
 <h2 align="center">Hi there, I'm Nguyễn Văn Linh</h2>
 <p align="center"><em>From Rice Fields to Neural Networks</em></p>
 
-<img align="right" width="150" src="https://user-images.githubusercontent.com/74038190/216655813-c9147cb2-cfee-4955-b591-52cac08f1f60.gif">
+<table align="right"><tr><td align="center">
+  <img width="150" src="https://user-images.githubusercontent.com/74038190/216655813-c9147cb2-cfee-4955-b591-52cac08f1f60.gif" alt=""><br>
+  <a href="https://linhxm.github.io/linhxm/"><img width="150" src="assets/portfolio.svg" alt="Portfolio"></a>
+</td></tr></table>
 
 ```yaml
 linh@github ────────────────────────────────
 . Role: ........................ AI Engineer
 . Background: .................. Digital Farmer
 . Education: ................... B.Sc. Artificial Intelligence, FPT University
-. Focus: ....................... ML, DL, computer vision, AI agents, AI-native, cloud AI
+. Focus: ....................... ML, DL, CV, AI agents, AI-native, cloud AI
 
 - Highlights ───────────────────────────────
 . Research: .................... Deepfake video & voice detection
@@ -32,12 +35,6 @@ linh@github ──────────────────────�
 . Stack.Cloud/MLOps: ........... AWS (Lambda, SageMaker, Step Functions), Docker
 . Stack.Web: ................... React, FastAPI, Flask, Node.js, MySQL, MongoDB
 ```
-
-<p align="center">
-  <a href="https://linhxm.github.io/linhxm/">
-    <img width="100%" src="assets/banner.svg" alt="Explore my portfolio: publication, research and projects">
-  </a>
-</p>
 
 ## Projects by field
 

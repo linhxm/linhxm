@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 40" font-family="JetBrains Mono, SFMono-Regular, Consolas, Liberation Mono, monospace">
+<style>
+.s{animation:twinkle 3s ease-in-out infinite}.h{animation:breathe 4s ease-in-out infinite;transform-origin:21px 20px}.a{animation:nudge 1.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.15}}@keyframes breathe{50%{transform:scale(1.18)}}@keyframes nudge{50%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><radialGradient id="g"><stop offset=".45" stop-color="#fff"/><stop offset=".6" stop-color="#9d8cff" stop-opacity=".6"/><stop offset="1" stop-color="#6a58ff" stop-opacity="0"/></radialGradient></defs>
+<rect x=".5" y=".5" width="149" height="39" rx="9" fill="#08071b" stroke="#6d5fd6"/>
+<g class="s"><circle cx="44" cy="8" r=".8" fill="#5fcfff"/><circle cx="96" cy="33" r=".8" fill="#9d8cff"/><circle cx="141" cy="9" r=".7" fill="#fff"/></g>
+<g class="s" style="animation-delay:-1.5s"><circle cx="70" cy="6" r=".7" fill="#fff"/><circle cx="120" cy="7" r=".8" fill="#9d8cff"/><circle cx="52" cy="34" r=".7" fill="#5fcfff"/></g>
+<circle class="h" cx="21" cy="20" r="14" fill="url(#g)"/><circle cx="21" cy="20" r="6.5" fill="#08071b"/>
+<text x="41" y="24.5" fill="#eceafd" font-size="13" font-weight="600">Portfolio</text>
+<text class="a" x="126" y="25" fill="#9d8cff" font-size="14">→</text>
+</svg>
