@@ -1,0 +1,165 @@
+/* An old Vietnamese book on a sheet of pale paper: aged dó paper, indigo cloth, vermilion seals, ink. */
+:root{--desk:#ecdfc2;--gold:#c9a25a;--gold2:#8b6a35;--ink:#2a1d14;--ink2:#6b5440;--son:#a32a1c;--indigo:#2f4a63;--sheet:#e6d6b4;--serif:"Old Standard TT",Georgia,serif;--hand:"Charm","Old Standard TT",cursive}
+.book-page.js,.book-page.js body{height:100%;overflow:hidden;overscroll-behavior:none}
+.book-page body{background:var(--desk);color:var(--ink2);font-family:var(--serif)}
+.book-page body::before{z-index:-3;background:linear-gradient(#ecdfc2d1,#ecdfc2d1),url(../assets/paper.webp) center/100% 100%}
+/* Ink sketches in the margins. --d runs from 0 (blank paper) to 1 (drawn) with the turning page. */
+.scene{contain:strict;position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;visibility:hidden;--d:0}
+.panel{position:absolute;top:50%;translate:-50% -50%;width:min(calc(var(--m) - 64px),230px);height:min(82vh,760px)}
+.slim .scenes{display:none}.panel.left{left:calc(var(--m)/2 - 20px)}.panel.right{left:calc(100vw - var(--m)/2 + 20px)}
+.scene path{--k:clamp(0,calc((var(--d) - var(--i)*.7)/.3),1);fill:none;stroke:#4b3522;stroke-width:var(--t);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k));opacity:calc(min(1,var(--k)*30)*.5)}
+.scene path.n{stroke-width:.9;stroke:#6b5440}.scene path.a{stroke:var(--son)}
+.scene text{font:400 17px var(--hand);fill:var(--son);opacity:calc(max(0,var(--d) - .7)*1.8)}
+
+/* Chapters across the top; a slip of paper unrolls under the one being read, with its projects on it */
+.menu{position:relative;z-index:6;height:78px;padding-top:12px;text-align:center}
+.menu ul{list-style:none}.menu a{text-decoration:none}
+.big{display:flex;justify-content:center;gap:clamp(14px,2.4vw,34px)}
+.big a{position:relative;display:block;padding:2px 2px 6px;font:400 18px/1.2 var(--hand);color:var(--ink2);white-space:nowrap;transition:color .4s}
+.big a:hover,.big .on{color:var(--son)}
+.big svg{position:absolute;inset:auto -4px 0;width:calc(100% + 8px);height:7px;overflow:visible}
+.big path{fill:none;stroke:#b5371f;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .8s var(--soft),opacity .3s}
+.big .on path{stroke-dashoffset:0;opacity:1}.big a:hover path{stroke-dashoffset:0;opacity:.6}.big a.on:hover path{opacity:1}
+.unroll{position:relative;height:30px;margin-top:5px}
+.unroll ul{position:absolute;left:50%;top:0;translate:-50% 0;display:flex;width:max-content;max-width:calc(100vw - 40px);padding:0 14px;background:#e3d2ab url(../assets/paper.webp) center/100% 500%;clip-path:inset(-4px 50%);opacity:0;visibility:hidden;transition:clip-path .8s var(--soft),opacity .35s,visibility .8s;filter:drop-shadow(0 2px 3px #3a210f59)}
+.unroll ul::before,.unroll ul::after{content:"";position:absolute;inset:-3px auto -3px 0;width:6px;border-radius:3px;background:linear-gradient(90deg,#4b1f15,#a5442c 45%,#4b1f15)}.unroll ul::after{left:auto;right:0}
+.unroll:not(:has(.peek)) .on,.unroll .peek{clip-path:inset(-4px 0);opacity:1;visibility:visible}
+.unroll li a{display:block;padding:0 11px;font:400 14.5px/27px var(--hand);color:var(--ink2);white-space:nowrap;transition:color .3s}
+.unroll li a:hover{color:var(--son)}.unroll li a.on{color:var(--son);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+.js #source{display:none}
+/* A sheet of the CV lies beside the book; it leads back to the first page */
+.to-cv{position:fixed;z-index:20;right:clamp(14px,2vw,34px);bottom:16px;display:grid;justify-items:center;gap:7px;color:var(--ink2);text-decoration:none}
+.to-cv .a4{display:flex;flex-direction:column;gap:3.5px;width:76px;height:107px;padding:9px 9px;background:#fdfcf8;rotate:-5deg;box-shadow:0 1px 2px #3a210f59,0 10px 16px -8px #3a210f99;transition:rotate .7s var(--soft),translate .7s var(--soft)}
+.to-cv .a4 b,.to-cv .a4 u{font:700 6.2px/1 var(--serif);text-align:center;color:#16151a;white-space:nowrap}.to-cv .a4 u{font-size:5px;padding-bottom:1.5px;text-decoration:none;border-bottom:.6px solid #16151a}
+.to-cv .a4 i{height:1.6px;background:#16151a45}.to-cv .a4 i:nth-of-type(3n){width:70%}
+.to-cv .tag{font:400 15px/1 var(--hand)}.to-cv:hover{color:var(--son)}.to-cv:hover .a4{rotate:0deg;translate:0 -7px}
+.slim .to-cv .tag{display:none}.slim .to-cv .a4{width:54px;height:76px;padding:6px;gap:2.5px}.slim .to-cv :is(b,u){font-size:4px!important}
+.live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.book-page :focus-visible{outline-color:var(--son)}
+
+.js main{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;opacity:0}.ready main{opacity:1}
+main:not(.js *) :is(.stage,.bar,.menu){display:none}
+.stage{display:grid;place-items:center;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.book{position:relative;width:calc(var(--w)*2);height:var(--h)}
+.book.single{width:var(--w)}
+.book::before{content:"";position:absolute;inset:6px 2px 2px;border-radius:4px;box-shadow:0 30px 44px -16px #3a210fb3,0 8px 18px #3a210f73}
+.closed.book:not(.single)::before{left:50%}
+.grab,.grab *{cursor:grab}.turning,.turning *{cursor:grabbing!important}
+.slot{position:absolute;top:0;width:var(--w);height:var(--h)}
+.slot.left{left:0}.slot.right{right:0}
+/* The pile of pages on each side grows and shrinks with the reading */
+.edges{position:absolute;top:2px;bottom:-1px;background:repeating-linear-gradient(90deg,#a98d5f 0 1px,#d9c59c 1px 2.6px)}
+.edges.left{right:100%;width:calc(1px + var(--read,0)*8px);border-radius:2px 0 0 2px}
+.edges.right{left:100%;width:calc(1px + (1 - var(--read,0))*8px);border-radius:0 2px 2px 0}
+.single .edges.left,.closed .edges.left{display:none}
+
+.page{position:absolute;top:0;left:0;width:var(--w);height:var(--h);overflow:hidden;color:var(--ink);background:var(--sheet) url(../assets/paper.webp) center/100% 100%;font:400 14px/1.42 var(--serif);--acc:var(--son);--rule:#2a1d1455}
+.page.detail{font-size:13.25px;line-height:1.38}
+.verso{background-size:100% 100%}
+/* Printed frame, one heavy line and one fine, as on a woodblock page; the paper dips towards the fold */
+.page.paper::before{content:"";position:absolute;inset:16px 16px 34px;border:2px solid #2a1d14c4;outline:1px solid #2a1d1488;outline-offset:-6px;pointer-events:none}
+.page.paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#3a210f8c,#3a210f24 7%,transparent 15%,#fff3d21f 22%,transparent 38%)}
+.page.verso.paper::after{transform:scaleX(-1)}
+.text{position:absolute;inset:34px 36px 50px;overflow:hidden}.page.detail .text{inset:31px 33px 47px}.page.long .text{overflow-y:auto;scrollbar-width:thin}
+.bench{position:fixed;left:-9999px;top:0;visibility:hidden}
+.folio{position:absolute;inset:auto 20px 9px;display:flex;justify-content:space-between;font:400 14px/1.3 var(--hand);color:var(--ink2)}
+.verso .folio{flex-direction:row-reverse}.folio b{font-weight:400;color:var(--son)}
+
+.book-page .page h2{font:700 1.58em/1.14 var(--serif);letter-spacing:-.01em;color:var(--ink);margin-bottom:.35em;text-wrap:wrap}
+.page h3{font:700 1.1em/1.3 var(--serif);margin-top:1.3em}
+.page h4{font:italic 400 1.16em/1.25 var(--serif);color:var(--son);margin-top:.72em}
+.text>:first-child{margin-top:0!important}
+.page p+p,.page ul+p,.page ol+p,.page table+p{margin-top:.38em}.page h4+*{margin-top:.18em}
+.page [data-lead]:not(.cont)::first-letter{float:left;font-size:3.1em;line-height:.8;padding:.08em .14em 0 0;color:var(--son)}
+.page a{color:var(--son)}
+.page ul:not(.toc),.page ol{padding-left:1.5em;margin-top:.3em}.page li::marker{color:var(--son)}.page li+li{margin-top:.1em}
+.page table{width:100%;border-collapse:collapse;font-size:.94em;line-height:1.25;margin-top:.5em;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.page :is(th,td){text-align:left;vertical-align:top;padding:.22em .7em .22em 0;border-bottom:1px solid var(--rule)}.page th{font-weight:400;font-style:italic;color:var(--ink2)}
+.page tbody tr:last-child td{border-bottom:0}
+.page .date{float:right;font:400 1.14em/1.4 var(--hand);color:var(--ink2);margin-left:16px}
+.page .award{font-size:1em;color:var(--son);font-style:italic;margin-block:-.2em .5em}
+/* Tools and notes are written by hand */
+.page .made{margin-top:.6em;font:400 1.1em/1.35 var(--hand);color:var(--ink2)}
+.page .link{font:400 1.1em/1.35 var(--hand)}.page .link a{text-decoration-thickness:1px}
+.page .sub{font:italic 1.15em/1.2 var(--serif);margin:-.2em 0 .6em;color:var(--ink2)}
+.facts{clear:both;margin-top:1em;border-top:2px solid var(--ink)}.facts div{display:grid;grid-template-columns:5.6em minmax(0,1fr);padding:.35em 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-style:italic;color:var(--ink2)}.facts dd{overflow-wrap:anywhere}
+.kit div+div{margin-top:.75em}.kit dt{font-weight:700}
+.page .part{font:italic 400 1.05em/1.3 var(--serif);color:var(--son);margin-top:.7em}
+.toc{list-style:none;padding-left:1.5em}.toc a{display:flex;align-items:baseline;gap:8px;line-height:1.5;color:var(--ink);text-decoration:none}.toc a:hover{color:var(--son)}
+.toc i{flex:1;border-bottom:1px dotted var(--ink2)}.toc b{font-weight:400;min-width:2ch;text-align:right}
+
+.photo{float:right;width:min(34%,152px);margin:4px 5px 10px 20px;padding:6px 6px 0;background:#efe3c6;rotate:1.6deg;box-shadow:0 1px 2px #2a1d1466,0 8px 14px -8px #2a1d14b3}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover;object-position:50% 60%;filter:sepia(.55) saturate(.85) contrast(.96)}
+.photo figcaption{font:400 14.5px/1.9 var(--hand);text-align:center;color:var(--ink2)}
+
+.seal{display:block;width:44px;height:44px}.seal .wax{fill:var(--son)}.seal .carve{fill:none;stroke:#f0e2c3;stroke-width:4;stroke-linecap:square}.seal .rim{fill:none;stroke:#f0e2c3;stroke-width:1.4}
+
+.tight{line-height:1.34!important}.tight .sketch{margin-top:4px}.page.tight .sketch svg{max-height:118px}.page.tight h4{margin-top:8px}.page.tight .text{inset-block:32px 48px}
+
+/* Ink: every stroke waits, then is drawn in order */
+.sketch{margin-top:10px}.sketch svg{display:block;width:100%;max-width:600px;margin-inline:auto;overflow:visible}
+.sketch path{fill:none;stroke:var(--ink);stroke-width:var(--t);stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+.sketch path.n{stroke:var(--ink2);stroke-width:1}.sketch path.a{stroke:var(--son)}
+.sketch text{font:400 14.5px var(--hand);fill:var(--ink)}.sketch text.a{fill:var(--son)}
+.js .page.paper .sketch path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.js .page.paper .sketch text{opacity:0}
+.js .page.seen .sketch path{stroke-dashoffset:0;opacity:.88;transition:stroke-dashoffset .5s ease-out calc(var(--i)*1.3s),opacity .01s calc(var(--i)*1.3s)}
+.js .page.seen .sketch text{opacity:1;transition:opacity .6s 1.1s}
+.js .leaf .page.seen .sketch :is(path,text){transition:none}.js .leaf .page.seen .sketch path{stroke-dasharray:none}
+
+/* Cover: indigo cloth, gold drawing, a pasted title slip and a thread-sewn spine */
+.page.cover{color:var(--gold);background:repeating-linear-gradient(0deg,#ffffff0d 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#00000024 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 60% 30%,#2d4459,#17263a 78%)}
+.page.cover::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px #0a121ccc,inset 0 0 0 1px #ffffff14}
+.cover .text{inset:0;overflow:hidden}
+.cover .thread{position:absolute;inset:0 auto 0 0;width:32px;height:100%;overflow:visible}
+.cover .thread path{fill:none;stroke:#e9dcbd;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(1px 1px 0 #0009)}
+.cover .sketch{position:absolute;inset:6% 5% 5% 40%;margin:0}.cover .sketch svg{max-width:none;max-height:none;height:100%}
+.cover .sketch path{stroke:var(--gold);stroke-width:1.5}.cover .sketch .g{stroke:#e3c07a}.cover .sketch path.n{opacity:.6;stroke:var(--gold);stroke-width:1}.cover .sketch path.a{stroke:#e3c07a}
+.slip{position:absolute;top:6%;left:52px;width:max-content;padding:16px 17px 15px;text-align:left;color:var(--ink);background:#eadcbc url(../assets/paper.webp) center/300% 200%;outline:1.5px solid #2a1d14b3;outline-offset:-6px;box-shadow:0 2px 5px #0009}
+.book-page .slip h1{font:700 clamp(19px,calc(var(--w)*.054),29px)/1.12 var(--serif);letter-spacing:-.01em;margin:0;white-space:normal}.slip h1 span{display:block}
+.slip h1 span:nth-of-type(1),.slip h1 span:nth-of-type(4){font-weight:400;font-style:italic;font-size:.78em}
+.slip p{margin:12px 0 10px;padding-top:10px;font-size:clamp(12px,calc(var(--w)*.03),14.5px);line-height:1.2;white-space:nowrap;border-top:1px solid #2a1d1466}.slip .seal{width:36px;height:36px}
+.lining .text{display:grid;place-items:center}
+.page.lining::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,#3a210f8c,#3a210f24 7%,transparent 15%)}
+.facts+.sketch svg{max-height:calc(var(--h)*.2)}.single .sketch svg{max-height:calc(var(--h) - 92px)}
+.plate{width:min(100%,368px);padding:24px 26px 22px;text-align:center;border:2px solid #2a1d14c4;outline:1px solid #2a1d1488;outline-offset:-7px}
+.plate .seal{margin:0 auto 10px}.plate p{font-style:italic}.plate strong{display:block;font-size:22px;line-height:1.3}.plate .invite{text-wrap:balance;margin:.3em 0 .9em!important;color:var(--ink2)}
+.plate dl{text-align:left;border-top:1px solid var(--rule)}.plate dl div{display:grid;grid-template-columns:66px minmax(0,1fr);padding:5px 0;border-bottom:1px solid var(--rule)}.plate dl div:last-child{border:0;padding-bottom:0}.plate dt{font-style:italic;color:var(--ink2)}.plate dd{overflow-wrap:anywhere}
+.single .plate{border:0;outline:0;padding:0}
+
+/* Shadow the lifted page throws on the pages under it */
+.gutter{position:absolute;inset:0;pointer-events:none;opacity:calc(var(--shade,0)*.7);background:radial-gradient(60% 75% at 50% 78%,#2a1406b3,transparent)}
+.closed .gutter{left:50%}.single .gutter{background:radial-gradient(90% 75% at 20% 80%,#2a1406b3,transparent)}
+
+.leaves{position:absolute;inset:0;transform-style:preserve-3d;perspective:2200px;perspective-origin:50% 40%;pointer-events:none}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d}.single .leaf{left:0;width:100%}
+.strip{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.shade{position:absolute;inset:0;background:conic-gradient(from var(--from) at var(--at),rgb(34 16 4/var(--a,0)) 0deg,rgb(34 16 4/var(--b,0)) var(--span) 180deg,rgb(34 16 4/var(--a,0)) 0)}
+
+/* A faint brushed arrow where the page can be turned */
+.hint{position:absolute;top:50%;width:26px;height:44px;margin-top:-22px;pointer-events:none;opacity:0;transition:opacity .45s;z-index:3}.hint.left{left:-48px}.hint.right{right:-48px}
+.hint path{fill:none;stroke:var(--ink2);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.new .hint.right{opacity:.4}.to-right .hint.right,.to-left .hint.left{opacity:.8}.flipping .hint{opacity:0!important}
+@media (prefers-reduced-motion:no-preference){.hint.right{animation:beckon 1.3s ease-in-out infinite alternate}.hint.left{animation:beckon 1.3s ease-in-out infinite alternate-reverse}}
+@keyframes beckon{from{transform:translateX(-3px)}to{transform:translateX(5px)}}
+.single .hint{width:20px;height:36px;margin-top:-18px}.single .hint.left{left:8px}.single .hint.right{right:8px}.single .hint path{stroke:var(--son)}.single.closed .hint path{stroke:#e6c987}
+
+.bar{display:flex;justify-content:center;align-items:center;gap:6px;padding:7px 0 9px}
+.bar button{height:38px;min-width:46px;padding:0 14px;font:400 17px/1 var(--hand);color:var(--ink2);border-radius:3px}.bar button:hover:not(:disabled){color:var(--son);background:#6b544014}.bar button:disabled{opacity:.3;cursor:default}
+#where{min-width:min(260px,60vw)}
+
+@media (max-width:819px),(max-aspect-ratio:1/1){
+  .page.paper::before{inset:10px 10px 30px}.text,.page.detail .text{inset:26px 26px 44px}.folio{inset:auto 14px 6px}.slip{left:46px}.cover .sketch{inset:8% 3% 8% 42%}
+  .page{font-size:14.5px}.page.detail{font-size:14px}.page :is(th,td){padding-right:6px}
+}
+@media (max-width:819px){.to-cv{right:auto!important;bottom:auto;left:12px;top:8px}.to-cv .tag{display:none}.to-cv .a4{width:24px!important;height:34px!important;padding:4px 3px!important;gap:2px!important}.to-cv :is(b,u){display:none}.big{justify-content:flex-start;gap:15px;margin-left:38px;padding:0 14px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 10px);overflow-x:auto;scrollbar-width:none}.big a{font-size:16px}.unroll ul{overflow-x:auto;scrollbar-width:none}.menu{padding-top:10px}}
+@media (max-width:599px){.panel{display:none}}
+@media (max-height:480px){.single .sketch svg{max-height:calc(var(--h) - 136px)}.single .facts+.sketch{display:none}.menu{height:38px;padding-top:6px}.unroll{display:none}.bar{padding:2px 0 4px}.page.paper::before{inset:8px 8px 26px}.page.paper .text{inset:18px 24px 38px}.folio{bottom:4px}.to-cv{bottom:10px}.to-cv .tag{display:none}.to-cv .a4{width:54px;height:76px;padding:6px;gap:2.5px}.to-cv :is(b,u){font-size:4px!important}.photo{width:120px}.plate .seal,.plate>p{display:none}.plate strong{font-size:18px;margin-bottom:6px}.plate dl div{padding:3px 0}.facts{display:flow-root}.slip{padding:11px 15px}.slip p{margin:6px 0;padding-top:6px}.cover .slip h1{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.js .page .sketch :is(path,text){transition:none!important}}
+
+/* Without the script, and on paper, the book is one long page */
+html:not(.js) #source{max-width:640px;margin:90px auto;padding:24px;color:var(--ink);background:var(--sheet)}html:not(.js) section{margin-bottom:56px}
+@media print{.book-page.js,.book-page.js body{height:auto;overflow:visible;background:none;color:#000}.js main,.to-cv,.scenes{display:none!important}.js #source{display:block}#source section{margin-bottom:24px}.sketch svg{max-height:120px}}

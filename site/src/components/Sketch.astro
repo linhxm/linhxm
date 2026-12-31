@@ -1,0 +1,11 @@
+---
+import { sketches } from '../data/sketches';
+const { name, label } = Astro.props;
+const s = sketches[name];
+---
+{s && <figure class="sketch" role="img" aria-label={label}>
+  <svg viewBox={s.box} aria-hidden="true">
+    {s.strokes.map(({ d, c }, i) => <path d={d} class={c || undefined} pathLength="1" style={`--i:${(i / s.strokes.length).toFixed(2)};--t:${[1.15, 1.7, 1.35, 2][i % 4]}`} />)}
+    {s.words.map(({ x, y, t, c }) => <text x={x} y={y} class={c || undefined}>{t}</text>)}
+  </svg>
+</figure>}

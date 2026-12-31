@@ -1,0 +1,64 @@
+/* First screen: the book stands beside the portrait */
+.cover{display:flex;align-items:flex-end;justify-content:center;gap:clamp(28px,3vw,52px)}
+.cover .portrait{flex:0 1 330px;width:auto}
+.tome{flex:none;display:grid;justify-items:center;gap:18px;color:inherit;text-decoration:none;text-align:center}
+.volume{position:relative;display:block;width:136px;height:172px;rotate:4deg;perspective:900px}
+.block{position:absolute;inset:3px -5px -4px 4px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(90deg,#c9b78f 0 1px,#eadcbb 1px 3px);box-shadow:var(--shadow),0 18px 26px -14px #000a}
+.block::after{content:"";position:absolute;inset:0 6px 3px 0;background:#eadcbb}
+.board{position:absolute;inset:0;overflow:hidden;transform-origin:0 50%;border-radius:2px 3px 3px 2px;background:linear-gradient(90deg,#e9dcbd00 11px,#e9dcbd 11px 12px,#e9dcbd00 12px),repeating-linear-gradient(0deg,#ffffff0d 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 60% 30%,#31506b,#1b2d45 78%)}
+.board .slip{position:absolute;left:21px;top:12px;display:grid;padding:8px 9px 8px 8px;text-align:left;font:700 11.5px/1.12 "Old Standard TT",serif;color:#2a1d14;background:#eadcbc;outline:1px solid #2a1d1499;outline-offset:-4px;box-shadow:0 1px 3px #0008}
+.slip b{width:min-content}.slip i{font-weight:400}.slip .seal{width:17px;margin-top:5px}
+.seal .wax{fill:#a8322a}.seal path:not(.wax){fill:none;stroke:#f3e4c6;stroke-width:3.4}.seal .rim{stroke-width:1.6!important}
+.say{font-size:12px;line-height:1.5;color:var(--mute)}.say b{display:block;font-size:13.5px;font-weight:700;color:var(--acc)}
+
+/* Second screen: the road so far, as rice terraces that climb one step per stage */
+.road{--gap:40px;--step-up:34px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:88px 56px}
+.road h2{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.05em;color:var(--acc)}
+.stages{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:start;margin-top:22px}
+.stage{--ink:color-mix(in srgb,var(--acc) calc(var(--n)*33.3%),var(--acc2));position:relative;margin-top:calc((3 - var(--n))*var(--step-up));padding-top:16px}
+.ledge{position:absolute;inset:0 0 auto;height:2px;background:var(--ink);transform-origin:0 50%}
+.rise{position:absolute;left:calc(var(--gap)*-1);top:0;width:var(--gap);height:calc(var(--step-up) + 2px);fill:none;stroke:var(--ink);stroke-width:2}
+.stage .landmark{position:absolute;bottom:100%;width:96px}.stage:first-child .landmark{left:4px}.stage:last-child .landmark{right:0}
+.stage .date{font-size:12px;color:var(--mute)}
+.stage h3{font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.04em}
+.stops{list-style:none;margin-top:10px}
+.stop{display:grid;grid-template-columns:clamp(84px,6.4vw,112px) minmax(0,1fr);gap:14px;align-items:center;margin-inline:-10px;padding:8px 10px;border-radius:10px;color:inherit;text-decoration:none}
+.stop b,.stop span{display:block}
+.stop .name{font-size:13.5px;font-weight:700;line-height:1.35;letter-spacing:-.02em}
+.stop .what{font-size:12px;line-height:1.45;color:var(--mute);text-wrap:pretty}
+.stop .got{margin-top:3px;font-size:clamp(13.5px,1.02vw,16.5px);font-weight:700;line-height:1.3;letter-spacing:-.04em;color:var(--acc)}
+.doodle{display:block;width:100%;overflow:visible;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.doodle .a{stroke:var(--acc)}.doodle .n{stroke:color-mix(in srgb,var(--text) 45%,transparent);stroke-width:1.5}
+
+@media screen and (min-width:1241px) and (max-height:680px){.stage:last-child .landmark{width:62px}}
+@media screen and (max-width:1240px){
+  .stop .got{font-size:15px}.cover{gap:26px}.volume{width:116px;height:147px}.board .slip{left:18px;top:10px;padding:7px 8px;font-size:10px}.say{max-width:14ch}
+  .hero .info{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.stage{margin-top:0}.rise,.landmark{display:none}
+}
+@media screen and (max-width:1000px){
+  .cover{flex-direction:column;align-items:center;gap:30px}.cover .portrait{flex:none;width:100%}
+  .volume{width:104px;height:132px}.board .slip{left:17px;top:9px;padding:6px 7px;font-size:9px}.slip .seal{width:13px}
+}
+@media screen and (max-width:760px){
+  .cover{order:-1;flex-direction:row;align-items:flex-end;gap:32px}.cover .portrait{order:0;width:176px;margin:0}
+  .road{padding-block:44px 52px;min-height:0}.stages{grid-template-columns:minmax(0,1fr);gap:0;margin-top:18px}
+  .stage{padding:0 0 26px 20px}.stage:last-child{padding-bottom:0}
+  .ledge{inset:8px auto -8px 0;width:2px;height:auto;transform-origin:50% 0}.stage:last-child .ledge{bottom:0}
+}
+@media print{.tome,.road{display:none!important}.cover{display:block}}
+
+@media (prefers-reduced-motion:no-preference){
+  .volume{transition:translate .8s var(--soft),rotate .8s var(--soft)}.board{transition:transform 1s var(--soft),box-shadow 1s}
+  .tome:is(:hover,:focus-visible) .volume{translate:0 -5px;rotate:0deg}.tome:is(:hover,:focus-visible) .board{transform:rotateY(-32deg);box-shadow:14px 6px 22px -8px #0009}
+  .entry:not(.in){scroll-margin-top:154px} /* waits 70px lower until it springs in */
+  /* The terraces are laid one after another, and each drawing is drawn as it comes into view */
+  .ledge{scale:0 1;transition:scale .7s var(--soft) calc(var(--n)*.28s)}.in>.ledge{scale:1}
+  .rise path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease-in-out calc(var(--n)*.28s - .1s)}.in>.rise path{stroke-dashoffset:0}
+  .doodle path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+  .in>.landmark path,.in .stop .doodle path{--wait:calc(.25s + var(--n)*.18s + var(--i)*.9s);stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .7s ease-out var(--wait),opacity .01s var(--wait)}
+  .stop{transition:background-color .4s}.stop .doodle{transition:rotate .7s var(--soft),scale .7s var(--soft)}
+  .stop:hover .doodle{rotate:-4deg;scale:1.08}
+}
+@media (hover:hover){.stop:hover{background:color-mix(in srgb,var(--acc) 11%,transparent)}}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px){.ledge{scale:1 0}}

@@ -1,0 +1,160 @@
+---
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/old-standard-tt/400.css';
+import '@fontsource/old-standard-tt/400-italic.css';
+import '@fontsource/old-standard-tt/700.css';
+import '@fontsource/charm/400.css';
+import '../styles/global.css';
+import '../styles/book.css';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Icon from '../components/Icon.astro';
+import Sketch from '../components/Sketch.astro';
+import Seal from '../components/Seal.astro';
+import { scenes } from '../data/scenes';
+import portrait from '../assets/portrait.jpg';
+import { base, email, linkedin, github, getProjects, focus, skills } from '../data/site';
+const projects = await Promise.all((await getProjects())
+  .map(async (p) => ({ ...p.data, id: p.id, Body: p.body?.trim() ? (await render(p)).Content : null })));
+const of = (kind: string) => projects.filter((p) => p.kind === kind);
+const chapters = [['publication', 'Publication'], ['research', 'Research'], ['project', 'Projects']] as const;
+// Short names for the menu
+const short: Record<string, string> = { 'student-card': 'Student Card', 'deepfake-detection': 'Deepfake', 'sign-language': 'Sign Language', sorcererxstreme: 'SorcererXStreme' };
+const name = (p: { id: string; title: string }) => short[p.id] ?? p.title.split(':')[0];
+const menu = [
+  { id: 'about', name: 'About', items: [] }, { id: 'skills', name: 'Skills', items: [] },
+  ...chapters.map(([kind, title]) => ({ id: of(kind)[0].id, name: title, items: of(kind).map((p) => ({ id: p.id, name: name(p) })) })),
+  { id: 'side', name: 'Side projects', items: [] },
+];
+const bold = (text: string) => text.split('**');
+const linkName = (url: string) => (url.includes('doi.org') ? 'Read the paper' : url.includes('github.com') ? 'See the code' : 'Visit the site');
+---
+<!doctype html>
+<html lang="en" data-theme="dark" class="book-page">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style is:inline>@view-transition{navigation:auto}</style>
+  <title>The book | Nguyễn Văn Linh</title>
+  <meta name="description" content="The work of Nguyễn Văn Linh, AI engineer, as an old book you can leaf through." />
+  <script is:inline>
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <div class="scenes" aria-hidden="true">
+    {Object.entries(scenes).map(([id, s]) => (
+      <div class="scene" data-scene={id}>
+        {(['left', 'right'] as const).map((side) => <svg class:list={['panel', side]} viewBox={s[side].box}>
+          {s[side].strokes.map(({ d, c }, i) => <path d={d} class={c || undefined} pathLength="1" style={`--i:${(i / s[side].strokes.length).toFixed(2)};--t:${[1.3, 1.8, 1.5, 2][i % 4]}`} />)}
+          {s[side].words.map(({ x, y, t }) => <text x={x} y={y}>{t}</text>)}
+        </svg>)}
+      </div>
+    ))}
+  </div>
+  <a class="to-cv" href={base} aria-label="Back to the portfolio">
+    <span class="a4" aria-hidden="true"><b>Nguyễn Văn Linh</b><i></i><u>Education</u><i></i><i></i><u>Research</u><i></i><i></i><i></i><u>Projects</u><i></i><i></i><i></i><i></i></span>
+    <span class="tag" aria-hidden="true">portfolio</span>
+  </a>
+
+  <main>
+    <nav class="menu" aria-label="Chapters">
+      <ul class="big">
+        {menu.map((m) => <li><a href={`#${m.id}`} data-go={m.id} data-chapter={m.id}>{m.name}<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6C18 2 34 8 52 5S84 3 98 6" pathLength="1" /></svg></a></li>)}
+      </ul>
+      <div class="unroll">
+        {menu.filter((m) => m.items.length).map((m) => <ul data-of={m.id}>{m.items.map((p) => <li><a href={`#${p.id}`} data-go={p.id}>{p.name}</a></li>)}</ul>)}
+      </div>
+    </nav>
+    <div class="stage" id="stage">
+      <div class="book" id="book">
+        <div class="edges left"></div><div class="edges right"></div>
+        <div class="slot left"></div><div class="slot right"></div>
+        <div class="gutter"></div>
+        <div class="leaves"></div>
+        <svg class="hint left" viewBox="0 0 40 60" aria-hidden="true"><path d="M30 6C22 14 14 22 8 30C15 38 22 46 31 54" /></svg>
+        <svg class="hint right" viewBox="0 0 40 60" aria-hidden="true"><path d="M10 6C18 14 26 22 32 30C25 38 18 46 9 54" /></svg>
+      </div>
+    </div>
+    <div class="bar" role="group" aria-label="Turn pages">
+      <button type="button" id="prev" aria-label="Previous page"><span aria-hidden="true">←</span></button>
+      <button type="button" id="where" aria-label="Go to the contents page"></button>
+      <button type="button" id="next" aria-label="Next page"><span aria-hidden="true">→</span></button>
+    </div>
+    <p class="live" aria-live="polite"></p>
+  </main>
+
+  <!-- The text of the book, in reading order. The script cuts it into pages that fit the screen. -->
+  <div id="source">
+    <section data-id="cover" data-label="Cover" data-kind="cover" data-chapter="about" data-scene="home">
+      <Sketch name="cover" label="A rice plant whose roots spread into a neural network" />
+      <div class="slip"><h1><span>From</span> <span>Rice</span> <span>Fields</span> <span>to</span> <span>Neural</span> <span>Networks</span></h1><p>Nguyễn Văn Linh</p><Seal /></div>
+      <svg class="thread" viewBox="0 0 30 600" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0V600M0 36H20M0 212H20M0 388H20M0 564H20" /></svg>
+    </section>
+    <section data-id="contact" data-label="Contact" data-kind="lining" data-chapter="about" data-scene="home">
+      <div class="plate">
+        <Seal /><p>This book belongs to</p><strong>Nguyễn Văn Linh</strong><p class="invite">If you have an idea for its next page, write to me.</p>
+        <dl>
+          <div><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href={github} target="_blank" rel="noopener">github.com/linhxm</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href={linkedin} target="_blank" rel="noopener">nguyenvanlinh170704</a></dd></div>
+          <div><dt>Discord</dt><dd>linhxm2697</dd></div>
+          <div><dt>Based in</dt><dd>Vietnam</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section data-id="about" data-label="About" data-kind="over" data-chapter="about" data-scene="home">
+      <figure class="photo"><Image src={portrait} alt="Portrait of Nguyễn Văn Linh" widths={[320, 640]} sizes="190px" loading="eager" /><figcaption>that’s me</figcaption></figure>
+      <h2>Nguyễn Văn Linh</h2>
+      <p class="sub">AI Engineer</p>
+      <p>I take AI from the first experiment to a service running in the cloud. Lately: catching Vietnamese deepfakes, and helping self-driving cars remember what they can no longer see.</p>
+      <dl class="facts">
+        <div><dt>Focus</dt><dd>{focus.join(', ')}</dd></div>
+        <div><dt>Experience</dt><dd>AWS First Cloud Journey intern, 2025</dd></div>
+        <div><dt>Education</dt><dd>B.Sc. AI, FPT University</dd></div>
+        <div><dt>Speaks</dt><dd>Vietnamese, English, Japanese, Chinese</dd></div>
+      </dl>
+      <Sketch name="field" label="Terraced rice fields under a sky of connected stars" />
+    </section>
+    <section data-id="contents" data-label="Contents" data-kind="over" data-chapter="skills" data-scene="study">
+      <h2>Contents</h2>
+      {[...chapters, ['side', 'Side projects'] as const].map(([kind, title]) => <>
+        <h3 class="part">{title}</h3>
+        <ul class="toc">{of(kind).map((p) => { const to = kind === 'side' ? 'side' : p.id; return <li><a href={`#${to}`} data-go={to}><span>{p.title.split(':')[0]}</span><i></i><b data-page={to}>00</b></a></li>; })}</ul>
+      </>)}
+    </section>
+    <section data-id="skills" data-label="Skills" data-kind="over" data-chapter="skills" data-scene="study">
+      <h2>Skills</h2>
+      <dl class="kit">{skills.map(([group, items]) => <div><dt>{group}</dt><dd>{items}</dd></div>)}</dl>
+    </section>
+    {chapters.map(([kind, title]) => of(kind).map((p) => <>
+      <section data-id={p.id} data-label={title} data-kind="over" data-chapter={of(kind)[0].id} data-scene={p.id}>
+        <p class="date">{p.when}</p>
+        <h2>{p.title}</h2>
+        {p.award && <p class="award">{p.award}</p>}
+        <p data-lead>{bold(p.summary).map((t, k) => (k % 2 ? <strong>{t}</strong> : t))}</p>
+        <Sketch name={p.id} label={`Sketch for ${p.title}`} />
+        <p class="made">{p.tools.join(', ')}</p>
+        <p class="link"><a href={p.url} target="_blank" rel="noopener">{linkName(p.url)} <Icon name="arrow-up-right" /></a></p>
+      </section>
+      <section data-label={name(p)} data-kind="detail">{p.Body && <p.Body />}</section>
+    </>))}
+    <section data-id="side" data-label="Side projects" data-kind="over" data-chapter="side" data-scene="side">
+      <h2>Side projects</h2>
+      <p data-lead>Smaller things I have made: a 3D game that runs in the browser, an animated greeting page and the report of an internship.</p>
+      <Sketch name="side" label="An obstacle course, a heart of particles and a report" />
+    </section>
+    <section data-label="Side projects" data-kind="over">
+      {of('side').map((p) => <>
+        <h3>{p.title}</h3>
+        <p>{p.summary.replace(' It inspired the dots on this page.', '')}</p>
+        <p class="made">{p.tools.join(', ')}</p>
+        <p class="link"><a href={p.url} target="_blank" rel="noopener">{linkName(p.url)} <Icon name="arrow-up-right" /></a></p>
+      </>)}
+    </section>
+  </div>
+  <script>
+    import '../scripts/book';
+  </script>
+</body>
+</html>

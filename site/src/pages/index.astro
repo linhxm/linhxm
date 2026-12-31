@@ -1,22 +1,38 @@
 ---
+import '@fontsource/old-standard-tt/400-italic.css';
+import '@fontsource/old-standard-tt/700.css';
+import '../styles/home.css';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Doodle from '../components/Doodle.astro';
 import Icon from '../components/Icon.astro';
+import Seal from '../components/Seal.astro';
 import Section from '../components/Section.astro';
 import portrait from '../assets/portrait.jpg';
-import { email, linkedin, github, getProjects } from '../data/site';
+import { base, email, linkedin, github, getProjects, focus, skills } from '../data/site';
 const projects = await Promise.all((await getProjects())
   .map(async (p) => ({ ...p.data, id: p.id, Body: p.body?.trim() ? (await render(p)).Content : null })));
 const of = (kind: string) => projects.filter((p) => p.kind === kind);
-const focus = ['Machine Learning', 'Deep Learning', 'Computer Vision', 'AI Agents', 'AI-Native', 'Cloud AI'];
-const skills = [
-  ['Machine and deep learning', 'PyTorch, TensorFlow, scikit-learn, XGBoost, Hugging Face'],
-  ['Computer vision and speech', 'OpenCV, YOLO, MediaPipe, OCR, SigLIP, Whisper'],
-  ['AI agents and AI-native', 'LLM agents, RAG, Text-to-SQL, Qwen3, vLLM, Pinecone, FAISS'],
-  ['Cloud AI and MLOps', 'Amazon Bedrock, SageMaker, Lambda, Step Functions, Docker, GitHub Actions'],
-  ['Programming', 'Python, C, SQL, TypeScript, JavaScript'],
-  ['Web and data', 'React, FastAPI, Flask, Node.js, MySQL, MongoDB'],
+// The second screen: what I did at each stage. Each stop leads to its project further down.
+const stages = [
+  { date: '2025', title: 'First paper, first internship', stops: [
+    { id: 'student-card', art: 'card', name: 'Student card reader', what: 'Reads a card from an ordinary photo', got: '94.6% accuracy' },
+    { id: 'sorcererxstreme', art: 'tarot', name: 'SorcererXStreme', what: 'AI services for a tarot and Tử\u00a0Vi app', got: 'AWS internship' },
+  ] },
+  { date: 'Early 2026', title: 'Video and language', stops: [
+    { id: 'sign-language', art: 'hand', name: 'Sign language', what: 'Turns signing on video into text', got: '+0.76 BLEU-4' },
+    { id: 'muvi-search', art: 'film', name: 'MuVi Search', what: 'Finds a moment in Vietnamese videos', got: 'Top 1 in class' },
+  ] },
+  { date: 'July to December 2026', title: 'AI agents', stops: [
+    { id: 'aabw', art: 'shield', name: 'AABW', what: 'Investigates suspicious bank transactions', got: 'Judges’ Choice' },
+    { id: 'socai', art: 'abacus', name: 'SOCAI', what: 'Answers questions about a shop’s sales', got: 'Score 0.222 to 0.715' },
+    { id: 'clausebid', art: 'scales', name: 'ClauseBid', what: 'Checks a tender bid before it is sent', got: '64 of 74 errors found' },
+  ] },
+  { date: 'Lately', title: 'Research', stops: [
+    { id: 'deepfake-detection', art: 'clip', name: 'Deepfake detection', what: 'Spots fake Vietnamese videos and voices', got: '0.973 AUC' },
+    { id: 'beliefmem', art: 'hidden', name: 'BeliefMem', what: 'Helps a self-driving car remember who is hidden', got: '1.33 m, others 1.62 m' },
+  ] },
 ];
 ---
 <Base>
@@ -40,11 +56,34 @@ const skills = [
         <a class="btn" href={linkedin}><Icon name="brand-linkedin" /> LinkedIn</a>
       </p>
     </div>
+    <div class="cover">
     <figure class="portrait" data-right>
       <div class="frame">
         <Image src={portrait} alt="Portrait of Nguyễn Văn Linh" widths={[480, 720, 960]} sizes="(max-width: 760px) 176px, 300px" loading="eager" fetchpriority="high" />
       </div>
     </figure>
+    <a class="tome" href={`${base}book/`} data-right>
+      <span class="volume" aria-hidden="true"><span class="block"></span><span class="board"><span class="slip"><i>From</i> <b>Rice Fields</b> <i>to</i> <b>Neural Networks</b><Seal /></span></span></span>
+      <span class="say"><b>Open the book</b>My work, page by page</span>
+    </a>
+    </div>
+  </section>
+
+  <section class="road wrap" aria-labelledby="road">
+    <h2 id="road" data-reveal>The road so far</h2>
+    <ol class="stages">
+      {stages.map((s, n) => <li class="stage" style={`--n:${n}`} data-reveal>
+        <span class="ledge"></span>
+        {n > 0 && <svg class="rise" viewBox="0 0 40 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35C22 35 18 1 40 1" pathLength="1" /></svg>}
+        {n % 3 === 0 && <div class="landmark"><Doodle name={n ? 'net' : 'rice'} /></div>}
+        <p class="date">{s.date}</p>
+        <h3>{s.title}</h3>
+        <ul class="stops">{s.stops.map((p, k) => <li><a class="stop" href={`#${p.id}`}>
+          <Doodle name={p.art} seed={31 + n * 10 + k} />
+          <span><b class="name">{p.name}</b><span class="what">{p.what}</span><b class="got">{p.got}</b></span>
+        </a></li>)}</ul>
+      </li>)}
+    </ol>
   </section>
 
   <div class="veil"></div>
