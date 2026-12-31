@@ -3,10 +3,10 @@ kind: "publication"
 date: "2025-06"
 when: "Jun 2025"
 title: "YOLOv10 Student Card Information Extraction"
-award: "Scopus Q3 journal"
+award: "JAIT, Scopus Q3 journal"
 url: "https://doi.org/10.12720/jait.16.6.777-785"
 tools: ["YOLOv10","Tesseract","OpenCV"]
-summary: "Replaces typing student cards in by hand: YOLOv10 finds the card in a photo, then OCR reads the name and student ID and crops the portrait. **94.6% accuracy**. Co-author, Journal of Advances in Information Technology, vol. 16, no. 6."
+summary: "Replaces typing student cards in by hand: YOLOv10 finds the card in a photo, then OCR reads the name and student ID and crops the portrait. **94.6% accuracy**. Co-author, Journal of Advances in Information Technology (JAIT), vol. 16, no. 6."
 ---
 
 #### The problem

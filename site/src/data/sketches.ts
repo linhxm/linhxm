@@ -186,7 +186,7 @@ const socai = () => {
   for (let r = 0; r < 7; r++) for (let c = 0; c < 4; c++) if (p.random() > 0.24) p.stroke([[15 + c * 31, 27 + r * 18], [21 + c * 31, 22 + r * 18 + p.off(2)], [27 + c * 31, 28 + r * 18], [35 + c * 31, 24 + r * 18 + p.off(2)]], r === 3 ? 'a' : r ? 'n' : '');
   p.oval(118, 110, 15, 9, 'n'); p.oval(119, 111, 13, 8, 'n'); p.line(12, 124, 40, 134, 'a');
   p.arrow(142, 80, 166, 80);
-  // The abacus: code does the sums
+  // The abacus: SQL does the sums
   p.rect(174, 30, 98, 100); p.rect(179, 35, 88, 90); p.line(179, 62, 267, 62); p.line(179, 65, 267, 65);
   for (let c = 0; c < 6; c++) { const x = 189 + c * 13.6, up = c % 3 === 1; p.line(x, 35, x, 125, 'n'); p.oval(x, up ? 56 : 42, 5.4, 4.2, up ? 'a' : ''); for (let k = 0; k < 4; k++) { const near = k < (c * 5 + 2) % 5; p.oval(x, (near ? 71 : 85) + k * 9, 5.4, 4, near ? 'a' : ''); } }
   p.arrow(280, 80, 304, 80);
@@ -195,7 +195,7 @@ const socai = () => {
   p.stroke([[340, 137], [343, 150], [352, 155], [361, 150], [364, 137]]); p.stroke([[326, 190], [330, 168], [346, 157], [358, 157], [376, 168], [380, 190]]); p.stroke([[346, 157], [354, 170], [360, 157]], 'n'); p.line(354, 170, 354, 190, 'n');
   p.stroke([[322, 86], [312, 74], [312, 42], [326, 22], [356, 17], [386, 24], [396, 44], [394, 72], [378, 86], [350, 88], [340, 102], [340, 88], [322, 86]]);
   for (const x of [338, 354, 370]) p.oval(x, 54, 3, 3, 'a');
-  p.word(20, 162, 'a messy sheet'); p.word(178, 152, 'code does the sums'); p.word(178, 178, 'not sure?', 'a'); p.word(178, 194, 'stay silent', 'a');
+  p.word(20, 162, 'a messy sheet'); p.word(178, 152, 'SQL does the sums'); p.word(178, 178, 'not sure?', 'a'); p.word(178, 194, 'stay silent', 'a');
   ['+1', '0', '−1'].forEach((t, i) => { p.oval(26 + i * 38, 188, 13, 12, i === 1 ? 'a' : ''); p.word(19 + i * 38 + (i === 1 ? 3 : 0), 193, t, i === 1 ? 'a' : ''); });
   return p.done(404, 212);
 };

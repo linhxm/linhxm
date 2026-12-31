@@ -3,6 +3,7 @@ kind: "project"
 date: "2025-10"
 when: "2025"
 title: "SorcererXStreme AI"
+award: "Top 10 best teams, AWS First Cloud Journey"
 url: "https://github.com/linhxm/SorcererXStreme-AI"
 tools: ["Amazon Bedrock","Pinecone","AWS Lambda","DynamoDB"]
 summary: "The AI services of a Vietnamese tarot, astrology and Tử Vi app: a chatbot with retrieval, the readings and the knowledge pipeline, each on AWS Lambda. Charts are calculated in code and the model only writes the explanation. Built during my AWS First Cloud Journey internship."

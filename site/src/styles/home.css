@@ -11,54 +11,142 @@
 .seal .wax{fill:#a8322a}.seal path:not(.wax){fill:none;stroke:#f3e4c6;stroke-width:3.4}.seal .rim{stroke-width:1.6!important}
 .say{font-size:12px;line-height:1.5;color:var(--mute)}.say b{display:block;font-size:13.5px;font-weight:700;color:var(--acc)}
 
-/* Second screen: the road so far, as rice terraces that climb one step per stage */
-.road{--gap:40px;--step-up:34px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:88px 56px}
-.road h2{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.05em;color:var(--acc)}
-.stages{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:start;margin-top:22px}
-.stage{--ink:color-mix(in srgb,var(--acc) calc(var(--n)*33.3%),var(--acc2));position:relative;margin-top:calc((3 - var(--n))*var(--step-up));padding-top:16px}
-.ledge{position:absolute;inset:0 0 auto;height:2px;background:var(--ink);transform-origin:0 50%}
-.rise{position:absolute;left:calc(var(--gap)*-1);top:0;width:var(--gap);height:calc(var(--step-up) + 2px);fill:none;stroke:var(--ink);stroke-width:2}
-.stage .landmark{position:absolute;bottom:100%;width:96px}.stage:first-child .landmark{left:4px}.stage:last-child .landmark{right:0}
-.stage .date{font-size:12px;color:var(--mute)}
-.stage h3{font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.04em}
-.stops{list-style:none;margin-top:10px}
-.stop{display:grid;grid-template-columns:clamp(84px,6.4vw,112px) minmax(0,1fr);gap:14px;align-items:center;margin-inline:-10px;padding:8px 10px;border-radius:10px;color:inherit;text-decoration:none}
-.stop b,.stop span{display:block}
-.stop .name{font-size:13.5px;font-weight:700;line-height:1.35;letter-spacing:-.02em}
-.stop .what{font-size:12px;line-height:1.45;color:var(--mute);text-wrap:pretty}
-.stop .got{margin-top:3px;font-size:clamp(13.5px,1.02vw,16.5px);font-weight:700;line-height:1.3;letter-spacing:-.04em;color:var(--acc)}
+/* A drawing in line, used for every project */
 .doodle{display:block;width:100%;overflow:visible;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .doodle .a{stroke:var(--acc)}.doodle .n{stroke:color-mix(in srgb,var(--text) 45%,transparent);stroke-width:1.5}
+.doodle text{font:700 20px "JetBrains Mono Variable",monospace;stroke:none;fill:var(--acc)}
+.name{display:block;font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:-.03em}
+.what{display:block;margin-top:2px;font-size:12.5px;line-height:1.55;color:var(--mute);text-wrap:pretty}
+.got{display:block;margin-top:5px;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:-.04em;color:var(--acc)}
+.date{font-size:12px;color:var(--mute)}
+.head{position:relative;margin-bottom:14px;padding-bottom:8px}
+.head h2,.road h2{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.05em;color:var(--acc)}
+.head i{position:absolute;inset:auto 0 0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--rule) 60%);transform-origin:0 50%}
 
-@media screen and (min-width:1241px) and (max-height:680px){.stage:last-child .landmark{width:62px}}
+/* Second screen: colour fills a project from the middle and runs out to the left and right. On the road: a plain lit box */
+.item,.stop a{position:relative;isolation:isolate}
+:is(.item,.stop a)::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;scale:0 1;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--acc) 1.7%,transparent) 8%,color-mix(in srgb,var(--acc) 7.3%,transparent) 17%,color-mix(in srgb,var(--acc) 14.9%,transparent) 26%,color-mix(in srgb,var(--acc) 22.2%,transparent) 35%,color-mix(in srgb,var(--acc) 26.7%,transparent) 43%,color-mix(in srgb,var(--acc) 28%,transparent) 50%,color-mix(in srgb,var(--acc) 26.7%,transparent) 57%,color-mix(in srgb,var(--acc) 22.2%,transparent) 65%,color-mix(in srgb,var(--acc) 14.9%,transparent) 74%,color-mix(in srgb,var(--acc) 7.3%,transparent) 83%,color-mix(in srgb,var(--acc) 1.7%,transparent) 92%,transparent 100%)}
+.stop a::after{inset:-8px -14px -12px;scale:1;border-radius:10px;background:color-mix(in srgb,var(--acc) 13%,transparent)}
+
+/* A thin line between two pages */
+.divider{display:flex;align-items:center;gap:18px}
+.divider i{flex:1;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 60%,transparent))}.divider i:last-child{scale:-1 1}
+.divider svg{width:30px;fill:none;stroke:var(--acc);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+
+/* Second screen: four parts, the weightier the larger */
+.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:44px clamp(28px,3.4vw,56px);padding-block:64px 76px}
+.column{display:flex;flex-direction:column;gap:44px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.part:is(.experience,.side) .items{grid-template-columns:minmax(0,1fr)}
+.item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;margin-inline:-12px;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none}
+.part.research .item:first-child,.part.projects .item:first-child{grid-column:1/-1;grid-template-columns:168px minmax(0,1fr);gap:26px}
+.part:is(.research,.projects) .item:first-child .doodle{stroke-width:1.5}
+.part:is(.research,.projects) .item:first-child .name{font-size:19px}
+.part:is(.research,.projects) .item:first-child .what{font-size:14px;margin-top:5px}
+.part:is(.research,.projects) .item:first-child .got{font-size:20px;margin-top:9px}
+
+/* Third screen: the same work in time, along a road over the hills. It scrolls sideways on its own,
+   and the script turns that scrolling into a walk. */
+.view{--edge:max(clamp(16px,3vw,56px),(100vw - 1575px)/2);--climb:clamp(44px,9.5vh,84px);--ground:clamp(104px,16.5vh,150px);min-height:max(100svh,560px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3.4vh,34px);padding-block:56px 20px;}
+.track{overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:20px;cursor:grab;user-select:none;-webkit-user-select:none}.track::-webkit-scrollbar{display:none}
+.track.dragging,.track.dragging a{cursor:grabbing}
+.view header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
+.view header p{font-size:12.5px;color:var(--mute)}
+.steer{display:flex;align-items:center;gap:18px;margin-left:auto}
+.months{position:relative;display:flex;align-items:baseline;border-bottom:1px solid color-mix(in srgb,var(--text) 24%,var(--bg))}
+.months button{padding:8px 10px 10px;font-size:12.5px;color:var(--mute);transition:color .4s}.months button:hover,.months button[aria-current=true]{color:var(--text)}
+.months b{padding:0 10px;font-size:14px;color:var(--acc)}.months b:not(:last-of-type){margin-right:14px}
+.thumb{position:absolute;left:-11px;bottom:-2px;width:22px;height:3px;border-radius:3px;background:var(--acc);box-shadow:0 0 12px 2px color-mix(in srgb,var(--acc) 60%,transparent)}
+.steps{display:flex;gap:6px}
+.steps button{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 24%,var(--bg));color:var(--text);transition:color .3s,box-shadow .3s,opacity .3s}
+.steps button:hover{color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.steps button:disabled{opacity:.3;pointer-events:none}
+.steps svg{width:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stages,.stops{list-style:none;display:flex}
+.stages{position:relative;gap:28px;width:max-content;margin-left:var(--edge);border-right:var(--edge) solid transparent}
+.era{width:max-content;margin-bottom:8px}
+.era h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.04em}
+.stop{position:relative;z-index:1;width:296px;margin-top:calc((1 - var(--hill))*var(--climb));padding-right:32px;transition:opacity .7s}
+.stop.end{width:160px}.stop.end .doodle{width:112px}
+.stop:not(.lit){opacity:.5}.stop:is(:hover,:focus-within){opacity:1}
+.stop a{position:relative;display:block;border-radius:10px;color:inherit;text-decoration:none}
+.stop .doodle{width:auto;height:var(--ground);padding-bottom:4px}
+.stop a::before{content:"";position:absolute;left:0;top:calc(var(--ground) - 6px);width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid color-mix(in srgb,var(--text) 34%,var(--bg));transition:background-color .5s,border-color .5s}
+.stop.lit a::before{border-color:var(--acc);background:var(--acc)}
+.stop .date{display:block;margin-top:18px}
+.ground{position:absolute;inset:0;pointer-events:none}
+.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:color-mix(in srgb,var(--text) 24%,var(--bg));stroke-width:2}
+.walked{position:absolute;inset:0;overflow:hidden;will-change:transform}.walked .path{stroke-width:2.5;will-change:transform}.walked stop:first-child{stop-color:var(--acc2)}.walked stop:last-child{stop-color:var(--acc)}
+.walker{will-change:transform;position:absolute;z-index:2;left:-28px;top:-67px;width:60px}
+.walker::before{content:"";position:absolute;left:-76px;top:-99px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 30%,transparent),transparent 68%)}
+.walker svg{position:relative;display:block;overflow:visible;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.walker .solid{fill:var(--bg)}.walker .lamp{fill:var(--acc);stroke:var(--acc)}.leg{transform-origin:28px 51px}
+.got.side{font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--mute)}
+
+/* A project in full, over the page */
+.full{--hand:"Charm",cursive;position:fixed;inset:0;margin:auto;width:min(1120px,100vw - 48px);max-width:none;height:fit-content;max-height:min(820px,100dvh - 48px);overflow:hidden;border:0;border-radius:14px;color:var(--text);background:var(--bg);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 34%,transparent),0 40px 90px -20px #000a}
+.full.brief{width:min(520px,100vw - 32px)}
+.full::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.scroll{max-height:inherit;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--acc) 45%,transparent) transparent;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,56px);padding:38px clamp(22px,3.4vw,46px) 42px}
+.brief .scroll{display:block}.brief .doodle{width:190px;margin:0 auto 14px}
+.gist{align-self:start}
+.gist h2{margin:2px 0 6px;font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.045em}
+.gist .award{font-size:13px;color:var(--acc)}.gist .sum{margin-top:8px;font-size:13.5px;line-height:1.65}
+.gist .chips{margin-top:14px}.gist .btn{margin-top:18px}
+.sketch{margin-bottom:18px}.sketch svg{display:block;width:100%;max-height:250px;overflow:visible}
+.sketch path{fill:none;stroke:var(--text);stroke-width:var(--t);stroke-linecap:round;stroke-linejoin:round}
+.sketch path.n{stroke:color-mix(in srgb,var(--text) 55%,transparent);stroke-width:1}.sketch path.a{stroke:var(--acc)}
+.sketch text{font:400 14.5px var(--hand);fill:var(--text)}.sketch text.a{fill:var(--acc)}
+.body{font-size:13px;line-height:1.65}
+.body h4{padding-top:16px;font-size:13.5px;font-weight:700;color:var(--acc)}.body h4:first-child{padding-top:4px}
+.body :is(p,ul,ol)+p{margin-top:8px}.body ul,.body ol{padding-left:22px}.body li+li{margin-top:3px}.body li::marker{color:var(--acc)}
+.body table{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:12.5px;line-height:1.45}
+.body th,.body td{text-align:left;padding:5px 14px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top}.body th{font-weight:500;color:var(--mute)}
+.shut{position:absolute;z-index:2;right:18px;top:12px;width:36px;height:36px;font-size:15px;background:var(--card);box-shadow:var(--edge),var(--lift)}
+
 @media screen and (max-width:1240px){
-  .stop .got{font-size:15px}.cover{gap:26px}.volume{width:116px;height:147px}.board .slip{left:18px;top:10px;padding:7px 8px;font-size:10px}.say{max-width:14ch}
+  .cover{gap:26px}.volume{width:116px;height:147px}.board .slip{left:18px;top:10px;padding:7px 8px;font-size:10px}.say{max-width:14ch}
   .hero .info{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.stage{margin-top:0}.rise,.landmark{display:none}
 }
 @media screen and (max-width:1000px){
   .cover{flex-direction:column;align-items:center;gap:30px}.cover .portrait{flex:none;width:100%}
   .volume{width:104px;height:132px}.board .slip{left:17px;top:9px;padding:6px 7px;font-size:9px}.slip .seal{width:13px}
+  .work{grid-template-columns:minmax(0,1fr);gap:40px}.column{display:contents}.research{order:1}.projects{order:2}.part.side{order:3}
 }
 @media screen and (max-width:760px){
-  .cover{order:-1;flex-direction:row;align-items:flex-end;gap:32px}.cover .portrait{order:0;width:176px;margin:0}
-  .road{padding-block:44px 52px;min-height:0}.stages{grid-template-columns:minmax(0,1fr);gap:0;margin-top:18px}
-  .stage{padding:0 0 26px 20px}.stage:last-child{padding-bottom:0}
-  .ledge{inset:8px auto -8px 0;width:2px;height:auto;transform-origin:50% 0}.stage:last-child .ledge{bottom:0}
+  .cover{order:-1;flex-direction:row;align-items:flex-end;gap:32px}.cover .portrait{order:0;width:176px;margin:0}.say{max-width:none}
+  .work{padding-block:40px 56px}.items.items{grid-template-columns:minmax(0,1fr)}
+  .part.part .item.item{grid-template-columns:84px minmax(0,1fr);gap:16px}
+  .part:is(.research,.projects) .item:first-child .name{font-size:16.5px}.part:is(.research,.projects) .item:first-child .what{font-size:13px}.part:is(.research,.projects) .item:first-child .got{font-size:16.5px}
+  .view{padding-block:52px 12px}.steps{display:none}.steer,.months{width:100%;margin-left:0}.months button{flex:1;padding-inline:0}.months b{padding-inline:4px;font-size:13px}.months b:not(:last-of-type){margin-right:4px}
+  .stop{width:258px;padding-right:30px}
+  .full,.full.brief{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+  .scroll{display:block;padding:26px 18px 30px}.sketch{margin-right:0;padding-top:16px}.body{margin-top:22px}
 }
-@media print{.tome,.road{display:none!important}.cover{display:block}}
+@media print{.head{break-after:avoid}.head i{display:none}.items{break-before:avoid}.tome,.road,.full,.divider{display:none!important}.cover{display:block}.work{display:block;padding:18px 0 0}.part{margin-bottom:14px}.item.item.item{display:block;padding-block:5px;break-inside:avoid}.item .doodle{display:none}.item .name,.item .got{font-size:13px!important}.item .what{font-size:11.5px!important}}
 
 @media (prefers-reduced-motion:no-preference){
   .volume{transition:translate .8s var(--soft),rotate .8s var(--soft)}.board{transition:transform 1s var(--soft),box-shadow 1s}
   .tome:is(:hover,:focus-visible) .volume{translate:0 -5px;rotate:0deg}.tome:is(:hover,:focus-visible) .board{transform:rotateY(-32deg);box-shadow:14px 6px 22px -8px #0009}
-  .entry:not(.in){scroll-margin-top:154px} /* waits 70px lower until it springs in */
-  /* The terraces are laid one after another, and each drawing is drawn as it comes into view */
-  .ledge{scale:0 1;transition:scale .7s var(--soft) calc(var(--n)*.28s)}.in>.ledge{scale:1}
-  .rise path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease-in-out calc(var(--n)*.28s - .1s)}.in>.rise path{stroke-dashoffset:0}
-  .doodle path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
-  .in>.landmark path,.in .stop .doodle path{--wait:calc(.25s + var(--n)*.18s + var(--i)*.9s);stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .7s ease-out var(--wait),opacity .01s var(--wait)}
-  .stop{transition:background-color .4s}.stop .doodle{transition:rotate .7s var(--soft),scale .7s var(--soft)}
-  .stop:hover .doodle{rotate:-4deg;scale:1.08}
+  .head i{scale:0 1;transition:scale 1.4s var(--soft)}.head.in i{scale:1 1}
+  .name{transition:translate .6s var(--soft),color .4s}
+  :is(.item,.stop a):hover .name{translate:4px 0;color:var(--acc)}
+  :is(.item,.stop a) .doodle{transition:rotate .7s var(--soft),scale .7s var(--soft);transform-origin:50% 90%}:is(.item,.stop a):hover .doodle{rotate:-3deg;scale:1.06}
+  :is(.item,.stop a)::after{transition:scale .8s cubic-bezier(.3,.7,.2,1),opacity .35s}
+  /* Each drawing is drawn as it comes into view */
+  main>section .doodle path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}main>section .doodle text{opacity:0}
+  main>section .in>.doodle path{--wait:calc(.25s + var(--i)*.9s);stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .7s ease-out var(--wait),opacity .01s var(--wait)}
+  main>section .in>.doodle text{opacity:1;transition:opacity .4s 1.2s}
+  .full{opacity:0;scale:.86;transition:opacity .3s,scale .45s var(--soft),display .45s allow-discrete,overlay .45s allow-discrete}
+  .full[open]{opacity:1;scale:1;transition-duration:.35s,.7s,.7s,.7s}
+  @starting-style{.full[open]{opacity:0;scale:.8}}
+  .full::backdrop{opacity:0;transition:opacity .4s,display .4s allow-discrete,overlay .4s allow-discrete}.full[open]::backdrop{opacity:1}
+  @starting-style{.full[open]::backdrop{opacity:0}}
+  .full[open] :is(.gist,.body)>*{animation:slip .8s var(--soft) both .12s}.full[open] .body>*{animation-delay:.22s}
+  .full[open] .sketch path{stroke-dasharray:1;animation:ink .6s ease-out calc(.25s + var(--i)*1s) both}
 }
-@media (hover:hover){.stop:hover{background:color-mix(in srgb,var(--acc) 11%,transparent)}}
-@media (prefers-reduced-motion:no-preference) and (max-width:760px){.ledge{scale:1 0}}
+@keyframes slip{from{opacity:0;translate:0 18px}}
+@keyframes ink{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}to{stroke-dashoffset:0}}
+@media (hover:hover){:is(.item,.stop a):hover::after{opacity:1;scale:1}}:is(.item,.stop a):focus-visible::after{opacity:1;scale:1}
+:is(.item,.stop a) :is(.what,.date,p){transition:color .5s}
+@media (hover:hover){:is(.item,.stop a):hover :is(.what,.date,p){color:var(--text)}}

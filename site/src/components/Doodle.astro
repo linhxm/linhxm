@@ -5,4 +5,5 @@ const s = doodle(name, seed);
 ---
 <svg class="doodle" viewBox={s.box} aria-hidden="true">
   {s.strokes.map(({ d, c }, i) => <path d={d} class={c || undefined} pathLength="1" style={`--i:${(i / s.strokes.length).toFixed(2)}`} />)}
+  {s.words.map(({ x, y, t }) => <text x={x} y={y}>{t}</text>)}
 </svg>

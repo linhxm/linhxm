@@ -1,0 +1,13 @@
+---
+// A thin line between two pages, with a small drawing in the middle.
+const { sign } = Astro.props as { sign: 'rice' | 'hat' };
+---
+<div class="divider wrap" data-reveal aria-hidden="true">
+  <i></i>
+  <svg viewBox="0 0 32 26">
+    {sign === 'rice'
+      ? <><path d="M16 25V7" /><path class="grain" d="M16 8Q12.500 5 16 1Q19.500 5 16 8ZM16 14Q10 14 9 8Q15 8 16 14ZM16 14Q22 14 23 8Q17 8 16 14ZM16 20Q10 20 9 14Q15 14 16 20ZM16 20Q22 20 23 14Q17 14 16 20Z" /></>
+      : <><path d="M0 16Q12 8 16 3Q20 8 32 16Q16 21 0 16Z" /><path d="M8 18.500Q9 25 16 25T24 18.500" /></>}
+  </svg>
+  <i></i>
+</div>

@@ -2,38 +2,26 @@
 import '@fontsource/old-standard-tt/400-italic.css';
 import '@fontsource/old-standard-tt/700.css';
 import '../styles/home.css';
+import '@fontsource/charm/400.css';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Divider from '../components/Divider.astro';
 import Doodle from '../components/Doodle.astro';
+import Full from '../components/Full.astro';
 import Icon from '../components/Icon.astro';
 import Seal from '../components/Seal.astro';
-import Section from '../components/Section.astro';
 import portrait from '../assets/portrait.jpg';
-import { base, email, linkedin, github, getProjects, focus, skills } from '../data/site';
+import { base, email, linkedin, github, getProjects, focus } from '../data/site';
+import { work, columns, stages, months } from '../data/work';
 const projects = await Promise.all((await getProjects())
   .map(async (p) => ({ ...p.data, id: p.id, Body: p.body?.trim() ? (await render(p)).Content : null })));
-const of = (kind: string) => projects.filter((p) => p.kind === kind);
-// The second screen: what I did at each stage. Each stop leads to its project further down.
-const stages = [
-  { date: '2025', title: 'First paper, first internship', stops: [
-    { id: 'student-card', art: 'card', name: 'Student card reader', what: 'Reads a card from an ordinary photo', got: '94.6% accuracy' },
-    { id: 'sorcererxstreme', art: 'tarot', name: 'SorcererXStreme', what: 'AI services for a tarot and Tử\u00a0Vi app', got: 'AWS internship' },
-  ] },
-  { date: 'Early 2026', title: 'Video and language', stops: [
-    { id: 'sign-language', art: 'hand', name: 'Sign language', what: 'Turns signing on video into text', got: '+0.76 BLEU-4' },
-    { id: 'muvi-search', art: 'film', name: 'MuVi Search', what: 'Finds a moment in Vietnamese videos', got: 'Top 1 in class' },
-  ] },
-  { date: 'July to December 2026', title: 'AI agents', stops: [
-    { id: 'aabw', art: 'shield', name: 'AABW', what: 'Investigates suspicious bank transactions', got: 'Judges’ Choice' },
-    { id: 'socai', art: 'abacus', name: 'SOCAI', what: 'Answers questions about a shop’s sales', got: 'Score 0.222 to 0.715' },
-    { id: 'clausebid', art: 'scales', name: 'ClauseBid', what: 'Checks a tender bid before it is sent', got: '64 of 74 errors found' },
-  ] },
-  { date: 'Lately', title: 'Research', stops: [
-    { id: 'deepfake-detection', art: 'clip', name: 'Deepfake detection', what: 'Spots fake Vietnamese videos and voices', got: '0.973 AUC' },
-    { id: 'beliefmem', art: 'hidden', name: 'BeliefMem', what: 'Helps a self-driving car remember who is hidden', got: '1.33 m, others 1.62 m' },
-  ] },
-];
+const whenOf = (id: string) => work[id].at ?? projects.find((p) => p.id === id)!.when;
+// Under the road only the month: the year stands above. What is still going on is "Now".
+const monthOf = (id: string) => (work[id].at?.startsWith('Since') ? 'Now' : whenOf(id).replace(/ \d{4}$/, ''));
+// The road rolls up and down like hills, between 0 and 1, however long it gets.
+let step = 0;
+const hill = () => `--hill:${(0.5 + 0.5 * Math.sin(step++ * 1.25)).toFixed(2)}`;
 ---
 <Base>
   <section class="hero wrap">
@@ -69,38 +57,77 @@ const stages = [
     </div>
   </section>
 
-  <section class="road wrap" aria-labelledby="road">
-    <h2 id="road" data-reveal>The road so far</h2>
-    <ol class="stages">
-      {stages.map((s, n) => <li class="stage" style={`--n:${n}`} data-reveal>
-        <span class="ledge"></span>
-        {n > 0 && <svg class="rise" viewBox="0 0 40 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35C22 35 18 1 40 1" pathLength="1" /></svg>}
-        {n % 3 === 0 && <div class="landmark"><Doodle name={n ? 'net' : 'rice'} /></div>}
-        <p class="date">{s.date}</p>
-        <h3>{s.title}</h3>
-        <ul class="stops">{s.stops.map((p, k) => <li><a class="stop" href={`#${p.id}`}>
-          <Doodle name={p.art} seed={31 + n * 10 + k} />
-          <span><b class="name">{p.name}</b><span class="what">{p.what}</span><b class="got">{p.got}</b></span>
-        </a></li>)}</ul>
-      </li>)}
-    </ol>
+  <Divider sign="rice" />
+
+  <!-- What I have done, the most important first -->
+  <section class="work wrap" aria-label="What I have done">
+    {columns.map((parts) => <div class="column">{parts.map(({ key, title, ids }) => <section class={`part ${key}`}>
+      <header class="head" data-reveal><h2>{title}</h2><i></i></header>
+      <div class="items">{ids.map((id, k) => { const p = work[id], job = key === 'experience'; return <a class="item" href={`#${id}`} data-full data-reveal>
+        <Doodle name={job ? 'cloud' : p.art} seed={31 + k} />
+        <span class="text">
+          <b class="name">{job ? 'AWS First Cloud Journey' : p.name}</b>
+          <span class="what">{p.what}</span>
+          {p.got && <b class="got">{p.got}</b>}
+        </span>
+      </a>; })}</div>
+    </section>)}</div>)}
   </section>
 
-  <div class="veil"></div>
-  <div class="below"><div class="page wrap">
-    <div class="side">
-      <div>
-        <Section title="Publication" items={of('publication')} />
-        <Section title="Research" items={of('research')} />
+  <Divider sign="hat" />
+
+  <!-- The same work in time, along a road that scrolls sideways on its own -->
+  <section class="road" aria-labelledby="road">
+    <div class="view">
+      <header class="wrap" data-reveal>
+        <h2 id="road">The road so far</h2>
+        <p>Drag to walk, open a project to read it.</p>
+        <div class="steer">
+        <div class="months" role="group" aria-label="Go to a month">
+          {months.map(({ year, at }) => <>{at.map(([month, id]) => <button type="button" data-to={id} aria-label={`${month} ${year}`}>{month}</button>)}<b>{year}</b></>)}
+          <i class="thumb"></i>
+        </div>
+        <div class="steps">
+          <button type="button" aria-label="Back along the road"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8L10 13" /></svg></button>
+          <button type="button" aria-label="On along the road"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3L11 8L6 13" /></svg></button>
+        </div>
+        </div>
+      </header>
+      <div class="track" tabindex="0" role="group" aria-label="The road, newest first">
+      <ol class="stages">
+        {stages.map((s, n) => <li class="stage">
+          <div class="era"><div data-reveal><p class="date">{s.year}</p><h3>{s.title}</h3></div></div>
+          <ol class="stops">
+            {n === 0 && <li class="stop end" style={hill()} data-draw aria-hidden="true"><Doodle name="net" /></li>}
+            {s.ids.map((id, k) => { const p = work[id]; return <li class="stop" style={hill()} data-id={id}>
+              <a href={`#${id}`} data-full data-reveal>
+                <Doodle name={p.art} seed={31 + k} />
+                <span class="date">{monthOf(id)}</span>
+                <b class="name">{p.name}</b>
+                <span class="what">{p.step}</span>
+                {p.got ? <b class="got">{p.got}</b> : <b class="got side">Side project</b>}
+              </a>
+            </li>; })}
+            {n === stages.length - 1 && <li class="stop end" style={hill()} data-draw aria-hidden="true"><Doodle name="rice" /></li>}
+          </ol>
+        </li>)}
+        <li class="ground" aria-hidden="true">
+          <svg class="path"><path /></svg>
+          <div class="walked"><svg class="path"><defs><linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" /><stop offset="1" /></linearGradient></defs><path stroke="url(#dusk)" /></svg></div>
+          <div class="walker"><svg viewBox="0 0 60 70">
+            <g class="leg"><path d="M25 50V67H29" /></g><g class="leg"><path d="M31 50V67H35" /></g>
+            <path class="solid" d="M21 35Q28 32 35 35L37 53H19Z" /><path class="solid" d="M21 21Q21 31 28 31T35 21Z" />
+            <path class="solid" d="M10 21Q24 5 28 4Q32 5 46 21Q28 26 10 21Z" />
+            <path d="M31 40Q37 44 43 41M41 46L48 20Q53 18 54 25" /><ellipse class="lamp" cx="54" cy="31" rx="4.500" ry="6" />
+          </svg></div>
+        </li>
+      </ol>
       </div>
-      <section class="know">
-        <header class="head" data-reveal><h2>Skills</h2><i></i></header>
-        <dl class="skills" data-reveal>{skills.map(([group, items]) => <><dt>{group}</dt><dd>{items}</dd></>)}</dl>
-      </section>
     </div>
-    <div class="work">
-      <Section title="Projects" items={of('project')} />
-      <div class="more"><div><Section title="Side projects" items={of('side')} /></div></div>
-    </div>
-  </div></div>
+  </section>
+
+  {projects.map((p) => <Full {...p} art={work[p.id].art} when={whenOf(p.id)} />)}
 </Base>
+<script>
+  import '../scripts/home';
+</script>

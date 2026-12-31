@@ -6,12 +6,16 @@ title: "AABW: AI Agents for Anti-Money-Laundering"
 award: "Judges’ Choice, Agentic AI Build Week by AWS"
 url: "https://github.com/AABW-SixPillars/AABW_Full_Architecture"
 tools: ["Amazon Bedrock","XGBoost","SageMaker","Step Functions"]
-summary: "A model scores every bank transaction as it arrives. AI agents investigate only the suspicious ones, against FATF rules and Vietnamese law, and a human analyst approves each case."
+summary: "A model scores every bank transaction as it arrives. AI agents investigate only the suspicious ones, against FATF rules and Vietnamese law, and a human analyst approves each case. **I designed the architecture and set up each part on AWS.**"
 ---
 
 #### The problem
 
 Banks have to review far more alerts than their analysts can read. This system, built by the SixPillars team in a build week, spends expensive AI only where it is needed and leaves the decision to a person.
+
+#### My part
+
+I designed the architecture and set up each part on AWS: the transaction stream and the scoring model, the agents and the workflow that runs them, the document index they search, and the service behind the analyst's dashboard.
 
 #### Three tiers
 

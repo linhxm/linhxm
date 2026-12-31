@@ -86,7 +86,11 @@ const hidden: Thing = (p, x, y) => {
   for (const a of [-50, -8]) p.oval(x + a, y + 33, 9, 9);
   p.dash(x + 14, y + 4, x + 34, y - 8, 'a'); p.oval(x + 52, y - 28, 8, 9, 'a'); for (const [a, b, c, d] of [[52, -18, 52, 10], [38, -6, 66, -8], [52, 10, 42, 32], [52, 10, 62, 32]]) p.dash(x + a, y + b, x + c, y + d, 'a');
 };
-const doodles = { rice, net, card, tarot, hand, film, shield, abacus, scales, clip, hidden };
+const cloud: Thing = (p, x, y) => {
+  p.stroke(at(x, y, [[-40, 4], [-60, 2], [-62, -18], [-44, -26], [-34, -50], [-4, -56], [14, -38], [40, -42], [52, -22], [62, -8], [50, 4], [-40, 4]]));
+  for (const [i, a] of [-44, 0, 44].entries()) { p.line(x + a * 0.8, y + 6, x + a, y + 28, i === 1 ? 'a' : 'n', 0.3); p.rect(x + a - 15, y + 29, 30, 26, i === 1 ? 'a' : ''); p.line(x + a - 7, y + 38, x + a + 7, y + 38, 'n', 0.3); p.line(x + a - 7, y + 46, x + a + 3, y + 46, 'n', 0.3); }
+};
+const doodles = { rice, net, cloud, gate, heart, report, card, tarot, hand, film, shield, abacus, scales, clip, hidden };
 
 const plan: Record<string, [Thing[], Thing[]]> = {
   home: [[rice, hat], [net, rice]],

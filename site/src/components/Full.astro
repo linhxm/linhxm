@@ -1,0 +1,25 @@
+---
+// The full version of a project, opened over the page.
+import Doodle from './Doodle.astro';
+import Icon from './Icon.astro';
+import Sketch from './Sketch.astro';
+import { sketches } from '../data/sketches';
+const { id, art, title, award, when, summary, tools, url, Body } = Astro.props;
+const parts = summary.split('**');
+const linkName = url.includes('doi.org') ? 'Read the paper' : url.includes('github.com') ? 'See the code' : 'Visit the site';
+---
+<dialog class:list={['full', !Body && 'brief']} id={`full-${id}`} aria-labelledby={`title-${id}`}>
+  <button class="shut" type="button" aria-label="Close" autofocus><span aria-hidden="true">✕</span></button>
+  <div class="scroll" data-lenis-prevent>
+    <div class="gist">
+      {sketches[id] ? <Sketch name={id} label={`Sketch for ${title}`} /> : <Doodle name={art} />}
+      <p class="date">{when}</p>
+      <h2 id={`title-${id}`}>{title}</h2>
+      {award && <p class="award"><Icon name="trophy" /> {award}</p>}
+      <p class="sum">{parts.map((t: string, i: number) => (i % 2 ? <strong>{t}</strong> : t))}</p>
+      <ul class="chips">{tools.map((t: string) => <li>{t}</li>)}</ul>
+      <a class="btn primary" href={url} target="_blank" rel="noopener">{linkName} <Icon name="arrow-up-right" /></a>
+    </div>
+    {Body && <div class="body"><Body /></div>}
+  </div>
+</dialog>
